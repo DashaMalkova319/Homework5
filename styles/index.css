@@ -1,0 +1,459 @@
+body{
+    background: #274569;
+    background: linear-gradient(#274569, #5483B3) ;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+.container{
+    max-width: 95%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+.header{
+    margin-bottom: 1.8rem;
+}
+.header-content{
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 1rem;
+}
+.app-title{
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: white;
+}
+.search-form{
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex: 1;
+    max-width: 30rem;
+    min-width: 0;
+    position: relative;
+}
+.search-input{
+    flex: 1;
+    padding: 1rem 1.25rem;
+    border-radius: 2.5rem;
+    font-size: 1rem;
+    background: #ffffff;  /*background: rgba(255, 255, 255, 0.9);*/
+    min-width: 0;
+    
+}
+.search-input::placeholder {
+    color: #636e72; 
+}
+.search-btn {
+    position: absolute;
+    right: 0.1rem;
+    color:#ffffff;
+    background: #274569;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 1.5625rem;
+}
+.weather{
+    display: flex;
+    flex-direction: column;
+    gap:1.5rem;
+}
+.current-weather{
+    padding: 2rem;
+}
+.weather-info{
+    text-align: center;
+    color:#ffffff
+}
+.city-name{
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1;/*внутренний воздух*/
+}
+.temperature{
+    font-size: 5rem;
+    font-weight: 500;
+    margin: 1rem 0;
+    line-height: 1;
+}
+.weather-icon {
+    font-size: 4rem;
+    margin: 1rem 0;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.weather-description{
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 1rem 0;
+    line-height: 1;
+}
+.weather-add {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+.add-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 8rem;
+    max-width: 12rem;
+}
+.add-key {
+    font-size: 1.1rem;      
+    text-align: center;    
+    width: 100%;
+}
+.add-value {
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+}
+.hourly-section{
+    margin-bottom: 0.5rem;
+    color:#ffffff;
+}
+.hourly-weather{
+    background: rgba(39, 69, 105, 0.5);
+    border-radius: 1rem;
+    padding: 1.5rem 1.5rem 2rem;
+    backdrop-filter: blur(10px);
+}
+.hourly-scroll{
+    overflow-x: auto; /*горизонтальный скролл*/
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+}
+.hourly-scroll::-webkit-scrollbar {
+    height: 0.4rem; /* высота скроллбара */
+}
+.hourly-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1); /* цвет дорожки */
+    border-radius: 3px;
+}
+.hourly-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3); /* цвет бегунка */
+    border-radius: 3px; 
+}
+.hourly-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5); 
+}
+.hourly-list{
+    display: flex;
+    gap:3.5rem;
+    padding: 0 0.5rem;
+    min-width: min-content;
+    margin-bottom: 1rem;
+}
+.hourly-item {
+    display: flex;
+    flex-direction: column;
+    gap:0.5rem;
+    text-align: center;
+    align-items: center;
+    justify-content: space-between; 
+    min-width: 4rem;
+    padding: 0.5rem;
+    height: 7rem;
+}
+.hour-time{
+    font-size: 1.1rem;
+}
+.hour-icon{
+    font-size: 1.3rem;
+}
+.hour-temp{
+    font-size: 1.2rem;
+}
+.forecast{
+    background: rgba(39, 69, 105, 0.5);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem 0;
+    backdrop-filter: blur(10px);
+    margin-bottom: 1rem;
+}
+.forecast-title{
+    color: rgb(255, 255, 255, 0.5);
+    font-size: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.forecast-list{
+    display: flex;
+    flex-direction: column;
+}
+.forecast-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:1rem;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* ← полоска между днями */
+}
+.forecast-item:last-child {
+    border-bottom: none;
+}
+.forecast-day{
+    font-size: 1.3rem;
+    min-width: 5rem;
+    flex: 1;
+}
+.forecast-weather{
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex:1;
+    justify-content: flex-end;
+}
+.forecast-icon{
+    font-size: 1.3rem;
+    align-items: center;
+}
+.forecast-description{
+    font-size: 1.2rem;
+    text-align: center;
+}
+.forecast-temps{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 4rem;
+    flex:1;
+    justify-content: center; 
+}
+.forecast-high{
+    font-size: 1.3rem;
+}
+.forecast-low{
+    font-size: 1.3rem;
+}
+.footer {
+    padding: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-content {
+    font-size: 0.8rem;
+}
+.weather-icon-img {
+    width: 5rem;
+    height: 5rem;
+    display: block;
+    object-fit: contain;
+}
+
+.hour-icon-img {
+    width: 3rem;
+    height: 3rem;
+    display: block;
+    object-fit: contain;
+}
+
+.forecast-icon-img {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: block;
+    object-fit: contain;
+}
+
+.error-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    background: #5483B3;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: none;  
+    z-index: 1000;
+    max-width: 300px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+        max-width: 100%;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .app-title {
+        font-size: 1.5rem;
+    }
+    
+    .search-form {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .search-input {
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+    }
+    
+    .current-weather {
+        padding: 1.5rem 1rem;
+    }
+    
+    .city-name {
+        font-size: 1.3rem;
+    }
+    .temperature {
+        font-size: 3rem;
+    }
+    
+    .weather-icon {
+        font-size: 2.5rem;
+    }
+    
+    .weather-description {
+        font-size: 1.1rem;
+    }
+    
+    .weather-add {
+        gap: 0.75rem;
+    }
+    
+    .add-item {
+        min-width: 6rem;
+        max-width: 8rem;
+    }
+    
+    .add-key {
+        font-size: 0.9rem;
+    }
+    
+    .hourly-weather {
+        padding: 1rem 1rem 1.5rem;
+    }
+    
+    .hourly-list {
+        gap: 1rem;
+    }
+    
+    .hourly-item {
+        min-width: 4rem;
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .hour-time {
+        font-size: 0.9rem;
+    }
+    
+    .hour-icon {
+        font-size: 1.1rem;
+    }
+    
+    .hour-temp {
+        font-size: 0.9rem;
+    }
+    
+    .forecast {
+        padding: 1rem 1rem 0;
+    }
+    
+    .forecast-item {
+        padding: 0.75rem 0.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .forecast-day {
+        min-width: 4rem;
+        font-size: 0.9rem;
+        flex: 1 1 100%;
+        text-align: center;
+        order: 1;
+    }
+    
+    .forecast-weather {
+        flex: 1;
+        justify-content: center;
+        order: 2;
+    }
+    
+    .forecast-temps {
+        flex: 1;
+        justify-content: center;
+        order: 3;
+    }
+    
+    .forecast-description {
+        font-size: 0.9rem;
+    }
+    
+    .footer {
+        padding: 0.75rem;
+    }
+    
+    .footer-content {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-title {
+        font-size: 1.25rem;
+    }
+    
+    .temperature {
+        font-size: 2.5rem;
+    }
+    
+    .weather-icon {
+        font-size: 2rem;
+    }
+    
+    .weather-add {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .add-item {
+        min-width: 100%;
+        max-width: 200px;
+    }
+    
+    .hourly-list {
+        gap: 0.75rem;
+    }
+    
+    .hourly-item {
+        min-width: 3.5rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .forecast-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    
+    .forecast-day {
+        flex: none;
+        order: 1;
+    }
+    
+    .forecast-weather {
+        flex: none;
+        order: 2;
+    }
+    
+    .forecast-temps {
+        flex: none;
+        order: 3;
+    }
+}

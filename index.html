@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Add</title>
+
+    <link rel = "stylesheet" href="styles/reset.css">
+    <link rel = "stylesheet" href="styles/index.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="scripts/api.js" defer></script>
+    <script src="scripts/dom.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+</head>
+<body>
+    <div class = "container">
+        <header class = "header">
+            <div class = "header-content">
+                <h1 class = "app-title">ПОГОДА</h1>
+                 <form class = "search-form">
+                    <input type = "text" class = "search-input" placeholder="Поиск города">
+                    <button type="submit" class = "search-btn" aria-label= "Поиск города">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main class = "weather">
+            <section class = "current-weather">
+                <div class = "weather-info">
+                    <h2 class = "city-name">Введите название города...</h2>
+                    <div class = "temperature">--</div>
+                    <div class = "weather-icon"></div>
+                    <p class = "weather-description">Загрузка...</p>
+                    <div class = "weather-add">
+                        <div class = "add-item">
+                            <span class = "add-key">Ощущается</span>
+                            <span class = "add-value">--</span>
+                        </div>
+                        <div class = "add-item">
+                            <span class = "add-key">Влажность</span>
+                            <span class = "add-value">--</span>
+                        </div>
+                        <div class = "add-item">
+                            <span class = "add-key">Ветер</span>
+                            <span class = "add-value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- каруселька по часам -->
+            <div class="hourly-section">
+                <section class="hourly-weather">
+                    <div class="hourly-scroll">
+                        <div class="hourly-list">
+                 
+     
+            <!-- <div class="hourly-item">
+                <div class="hour-time">Сейчас</div>
+                <div class="hour-icon">☀️</div>
+                <div class="hour-temp">+20°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">15</div>
+                <div class="hour-icon">☀️</div>
+                <div class="hour-temp">+21°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">16</div>
+                <div class="hour-icon">🌤️</div>
+                <div class="hour-temp">+20°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">17</div>
+                <div class="hour-icon">🌤️</div>
+                <div class="hour-temp">+19°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">18</div>
+                <div class="hour-icon">⛅</div>
+                <div class="hour-temp">+18°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">19</div>
+                <div class="hour-icon">☁️</div>
+                <div class="hour-temp">+17°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">20</div>
+                <div class="hour-icon">☁️</div>
+                <div class="hour-temp">+16°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">21</div>
+                <div class="hour-icon">🌙</div>
+                <div class="hour-temp">+15°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">22</div>
+                <div class="hour-icon">🌙</div>
+                <div class="hour-temp">+14°</div>
+            </div>
+            <div class="hourly-item">
+                <div class="hour-time">23</div>
+                <div class="hour-icon">🌙</div>
+                <div class="hour-temp">+13°</div>
+            </div>
+        <div class="hourly-item">
+            <div class="hour-time">24</div>
+            <div class="hour-icon">☀️</div>
+            <div class="hour-temp">+20°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">01</div>
+            <div class="hour-icon">☀️</div>
+            <div class="hour-temp">+21°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">02</div>
+            <div class="hour-icon">🌤️</div>
+            <div class="hour-temp">+20°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">03</div>
+            <div class="hour-icon">🌤️</div>
+            <div class="hour-temp">+19°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">04</div>
+            <div class="hour-icon">⛅</div>
+            <div class="hour-temp">+18°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">05</div>
+            <div class="hour-icon">☁️</div>
+            <div class="hour-temp">+17°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">06</div>
+            <div class="hour-icon">☁️</div>
+            <div class="hour-temp">+16°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">07</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+15°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">08</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+14°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">09</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+13°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">10</div>
+            <div class="hour-icon">☀️</div>
+            <div class="hour-temp">+20°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">11</div>
+            <div class="hour-icon">☀️</div>
+            <div class="hour-temp">+21°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">12</div>
+            <div class="hour-icon">🌤️</div>
+            <div class="hour-temp">+20°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">13</div>
+            <div class="hour-icon">🌤️</div>
+            <div class="hour-temp">+19°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">14</div>
+            <div class="hour-icon">⛅</div>
+            <div class="hour-temp">+18°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">15</div>
+            <div class="hour-icon">☁️</div>
+            <div class="hour-temp">+17°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">16</div>
+            <div class="hour-icon">☁️</div>
+            <div class="hour-temp">+16°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">17</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+15°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">18</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+14°</div>
+        </div>
+        <div class="hourly-item">
+            <div class="hour-time">19</div>
+            <div class="hour-icon">🌙</div>
+            <div class="hour-temp">+13°</div>
+        </div>
+        -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class = "forecast">
+                <h3 class = "forecast-title">Прогноз на 5 дней</h3>
+                <div class = "forecast-list">
+                     
+        <!-- <div class="forecast-item">
+            <div class="forecast-day">Сегодня</div>
+            
+            <div class="forecast-temps">
+                <span class="forecast-high">+22°</span>
+                <span class="forecast-low">+15°</span>
+            </div>
+            <div class="forecast-weather">
+                
+                <span class="forecast-description">Ясно</span>
+                <span class="forecast-icon">☀️</span>
+            </div>
+        </div>
+        
+        <div class="forecast-item">
+            <div class="forecast-day">Завтра</div>
+            
+            <div class="forecast-temps">
+                <span class="forecast-high">+20°</span>
+                <span class="forecast-low">+13°</span>
+            </div>
+            <div class="forecast-weather">
+                
+                <span class="forecast-description">Облачно</span>
+                <span class="forecast-icon">⛅</span>
+            </div>
+        </div>
+        
+        <div class="forecast-item">
+            <div class="forecast-day">Среда</div>
+            <div class="forecast-temps">
+                <span class="forecast-high">+18°</span>
+                <span class="forecast-low">+11°</span>
+            </div>
+            <div class="forecast-weather">
+                
+                <span class="forecast-description">Дождь</span>
+                <span class="forecast-icon">🌦️</span>
+            </div>
+            
+        </div>
+        
+        <div class="forecast-item">
+            <div class="forecast-day">Четверг</div>
+            
+            <div class="forecast-temps">
+                <span class="forecast-high">+21°</span>
+                <span class="forecast-low">+14°</span>
+            </div>
+            <div class="forecast-weather">
+                
+                <span class="forecast-description">Переменная</span>
+                <span class="forecast-icon">🌤️</span>
+            </div>
+        </div>
+        
+        <div class="forecast-item">
+            <div class="forecast-day">Пятница</div>
+            
+            <div class="forecast-temps">
+                <span class="forecast-high">+24°</span>
+                <span class="forecast-low">+16°</span>
+            </div>
+            <div class="forecast-weather">
+                
+                <span class="forecast-description">Солнечно</span>
+                <span class="forecast-icon">☀️</span>
+            </div>
+        </div> -->
+
+                </div>
+            </section>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2025 Погодное приложение. Данные предоставлены OpenWeatherMap</p>
+            </div>
+        </footer> 
+
+        <div class = "error-message"></div>
+    </div>
+</body>
+</html>
